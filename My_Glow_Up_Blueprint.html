@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Glow Up Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --black2: #111111;
+    --black3: #1a1a1a;
+    --black4: #222222;
+    --gold: #c9a84c;
+    --gold2: #b8902a;
+    --gold3: #e8c87a;
+    --gold-lt: rgba(201,168,76,0.12);
+    --gold-xlt: rgba(201,168,76,0.06);
+    --white: #f8f6f2;
+    --white2: #e8e4dc;
+    --grey: #888880;
+    --grey2: #555550;
+    --grey3: #333330;
+    --navy: #1b3557;
+    --navy-lt: rgba(27,53,87,0.3);
+    --sage: #3b6b52;
+    --sage-lt: rgba(59,107,82,0.2);
+    --rose: #8b3a45;
+    --rose-lt: rgba(139,58,69,0.2);
+    --border: rgba(201,168,76,0.2);
+    --border2: rgba(248,246,242,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 40px 60px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 80% 100%, rgba(27,53,87,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 10% 80%, rgba(139,58,69,0.08) 0%, transparent 60%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 1s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(64px, 10vw, 120px);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -2px;
+    color: var(--white);
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 1s 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold3);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3vw, 28px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--grey);
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 64px;
+    opacity: 0;
+    animation: fadeUp 1s 0.8s forwards;
+  }
+
+  .tag {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border: 1px solid var(--border);
+    color: var(--gold);
+    background: var(--gold-xlt);
+  }
+
+  .tag.navy { border-color: rgba(27,53,87,0.5); color: #6b9fd4; background: rgba(27,53,87,0.15); }
+  .tag.sage { border-color: rgba(59,107,82,0.5); color: #7ec4a0; background: rgba(59,107,82,0.12); }
+  .tag.rose { border-color: rgba(139,58,69,0.5); color: #d4929a; background: rgba(139,58,69,0.12); }
+
+  .hero-divider {
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    margin: 0 auto 48px;
+    opacity: 0;
+    animation: fadeIn 1.5s 1.2s forwards;
+  }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    max-width: 800px;
+    width: 100%;
+    opacity: 0;
+    animation: fadeUp 1s 1s forwards;
+  }
+
+  .profile-stat {
+    background: var(--black2);
+    padding: 20px 16px;
+    text-align: center;
+    transition: background 0.3s;
+  }
+
+  .profile-stat:hover { background: var(--gold-xlt); }
+
+  .stat-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--gold3);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--grey);
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--grey);
+    background: none;
+    border: none;
+    padding: 18px 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    position: relative;
+    transition: color 0.3s;
+  }
+
+  .nav-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 20px;
+    right: 20px;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .nav-btn.active, .nav-btn:hover { color: var(--gold); }
+  .nav-btn.active::after { transform: scaleX(1); }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+  .section.active { display: block; animation: fadeIn 0.5s forwards; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-eyebrow {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold3); }
+
+  .section-desc {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--grey);
+    line-height: 1.8;
+    max-width: 600px;
+    margin-bottom: 60px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--black2);
+    border: 1px solid var(--border2);
+    padding: 32px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .card:hover {
+    border-color: var(--border);
+    background: var(--black3);
+  }
+
+  .card-eyebrow {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .card-text {
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--grey);
+    line-height: 1.9;
+  }
+
+  /* ── GRIDS ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+
+  @media (max-width: 768px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .hero-title { font-size: 52px; }
+    .nav { padding: 0 16px; }
+    .section { padding: 60px 20px; }
+  }
+
+  /* ── ROUTINE STEP ── */
+  .routine-step {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border2);
+    transition: background 0.2s;
+  }
+
+  .routine-step:last-child { border-bottom: none; }
+
+  .step-num {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .step-content { flex: 1; }
+
+  .step-name {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .step-brand {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .step-desc {
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--grey);
+    line-height: 1.7;
+  }
+
+  .step-badge {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 1px solid;
+    align-self: flex-start;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .badge-safe { color: #7ec4a0; border-color: rgba(126,196,160,0.4); }
+
+  /* ── EXERCISE TABLE ── */
+  .exercise-block {
+    background: var(--black2);
+    border: 1px solid var(--border2);
+    overflow: hidden;
+    margin-bottom: 2px;
+  }
+
+  .exercise-header {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .exercise-header:hover { background: var(--black3); }
+
+  .ex-number {
+    width: 28px;
+    height: 28px;
+    background: var(--gold);
+    color: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .ex-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--white);
+    flex: 1;
+    letter-spacing: 0.5px;
+  }
+
+  .ex-meta {
+    display: flex;
+    gap: 12px;
+  }
+
+  .ex-sets, .ex-reps {
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .ex-sets { color: var(--gold); }
+  .ex-reps { color: var(--white2); }
+
+  .ex-label {
+    font-size: 7px;
+    letter-spacing: 1px;
+    color: var(--grey2);
+    text-transform: uppercase;
+    display: block;
+  }
+
+  .ex-note {
+    padding: 0 20px 16px 64px;
+    font-size: 10px;
+    font-weight: 300;
+    color: var(--grey);
+    line-height: 1.7;
+    font-style: italic;
+    display: none;
+  }
+
+  .exercise-block.open .ex-note { display: block; }
+  .exercise-block.open .exercise-header { background: var(--gold-xlt); }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 32px; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -36px;
+    top: 6px;
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--gold);
+    background: var(--gold);
+  }
+
+  .timeline-phase {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .timeline-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .timeline-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .timeline-item-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--grey);
+    line-height: 1.6;
+  }
+
+  .timeline-item-row::before {
+    content: '—';
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── SUPPLEMENT TIER ── */
+  .supp-tier {
+    background: var(--black2);
+    border-left: 3px solid var(--gold);
+    padding: 28px;
+    margin-bottom: 2px;
+    transition: background 0.2s;
+  }
+
+  .supp-tier:hover { background: var(--black3); }
+  .supp-tier.t2 { border-color: #6b9fd4; }
+  .supp-tier.t3 { border-color: #d4929a; }
+
+  .supp-tier-label {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .supp-tier.t2 .supp-tier-label { color: #6b9fd4; }
+  .supp-tier.t3 .supp-tier-label { color: #d4929a; }
+
+  .supp-item {
+    display: flex;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border2);
+  }
+
+  .supp-item:last-child { border-bottom: none; }
+
+  .supp-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--gold-lt);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .supp-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 3px;
+  }
+
+  .supp-brand {
+    font-size: 10px;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .supp-why {
+    font-size: 10px;
+    font-weight: 300;
+    color: var(--grey);
+    line-height: 1.6;
+  }
+
+  /* ── COLOR SWATCHES ── */
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .swatch {
+    height: 70px;
+    position: relative;
+    cursor: default;
+    transition: transform 0.2s;
+  }
+
+  .swatch:hover { transform: scale(1.05); }
+
+  .swatch-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.6);
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 4px 2px;
+    color: white;
+  }
+
+  /* ── AVOID TAG ── */
+  .avoid-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    background: rgba(139,58,69,0.15);
+    border: 1px solid rgba(139,58,69,0.4);
+    color: #d4929a;
+    margin: 4px;
+    text-decoration: line-through;
+    text-decoration-color: rgba(212,146,154,0.6);
+  }
+
+  /* ── IDENTITY QUOTE ── */
+  .identity-quote {
+    border-left: 2px solid var(--gold);
+    padding: 20px 28px;
+    background: var(--gold-xlt);
+    margin: 32px 0;
+  }
+
+  .identity-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--white2);
+    line-height: 1.6;
+  }
+
+  /* ── PROGRESS CHECKLIST ── */
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border2);
+    cursor: pointer;
+  }
+
+  .checklist-item:last-child { border-bottom: none; }
+
+  .check-box {
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: background 0.2s;
+    font-size: 10px;
+    color: var(--black);
+  }
+
+  .checklist-item.done .check-box {
+    background: var(--gold);
+  }
+
+  .check-text {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--white2);
+    line-height: 1.5;
+    transition: color 0.2s;
+  }
+
+  .checklist-item.done .check-text {
+    color: var(--grey2);
+    text-decoration: line-through;
+  }
+
+  .check-meta {
+    font-size: 9px;
+    color: var(--grey);
+    margin-top: 3px;
+    font-weight: 300;
+  }
+
+  /* ── PHASE BADGE ── */
+  .phase-badge {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    background: var(--gold-lt);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    margin-left: auto;
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+
+  /* ── SURGICAL CARD ── */
+  .surgery-card {
+    background: var(--black2);
+    border: 1px solid var(--border2);
+    padding: 28px;
+    display: flex;
+    gap: 20px;
+    transition: all 0.3s;
+    margin-bottom: 2px;
+  }
+
+  .surgery-card:hover { border-color: var(--border); background: var(--black3); }
+
+  .surgery-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--border);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 50px;
+  }
+
+  .surgery-priority {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .surgery-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .surgery-desc {
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--grey);
+    line-height: 1.8;
+  }
+
+  .surgery-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+
+  .surgery-pill {
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border: 1px solid var(--border2);
+    color: var(--grey);
+  }
+
+  /* ── KIBBE RULE ── */
+  .kibbe-rule {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border2);
+  }
+
+  .kibbe-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--gold-lt);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .kibbe-rule-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 5px;
+  }
+
+  .kibbe-rule-text {
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--grey);
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 1px solid var(--border2);
+    padding: 48px 40px;
+    text-align: center;
+  }
+
+  .footer p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--grey);
+    margin-bottom: 12px;
+  }
+
+  .footer-rule {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto;
+  }
+
+  /* ── SCROLL ANIMATION ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── PREP BOX ── */
+  .prep-box {
+    background: var(--gold-xlt);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+
+  .prep-box-title {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .prep-row {
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--grey);
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+
+  .prep-row strong {
+    color: var(--white2);
+    font-weight: 600;
+  }
+
+  /* ── DAY TAB ── */
+  .day-tabs {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 24px;
+  }
+
+  .day-tab {
+    flex: 1;
+    padding: 14px 8px;
+    border: 1px solid var(--border2);
+    background: var(--black2);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .day-tab.active {
+    border-color: var(--gold);
+    background: var(--gold-lt);
+  }
+
+  .day-tab-num {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--grey);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .day-tab.active .day-tab-num { color: var(--gold); }
+
+  .day-tab-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--white);
+    display: block;
+  }
+
+  .day-content { display: none; }
+  .day-content.active { display: block; animation: fadeIn 0.4s; }
+
+  /* ── IDENTITY CARD ── */
+  .value-card {
+    background: var(--black2);
+    border: 1px solid var(--border2);
+    padding: 28px;
+    transition: all 0.3s;
+  }
+
+  .value-card:hover {
+    border-color: var(--border);
+    transform: translateY(-2px);
+  }
+
+  .value-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .value-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--gold3);
+    margin-bottom: 10px;
+  }
+
+  .value-text {
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--grey);
+    line-height: 1.9;
+  }
+
+  /* ── GLOW DIVIDER ── */
+  .glow-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 48px 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<section class="hero">
+  <div class="hero-eyebrow">My Personal Blueprint</div>
+  <h1 class="hero-title">The <em>Glow Up</em></h1>
+  <p class="hero-subtitle">12-Month Transformation Protocol</p>
+
+  <div class="hero-tags">
+    <span class="tag">Bright Winter</span>
+    <span class="tag navy">Flamboyant Natural</span>
+    <span class="tag sage">Postpartum Recovery</span>
+    <span class="tag rose">12-Month Arc</span>
+  </div>
+
+  <div class="hero-divider"></div>
+
+  <div class="profile-grid">
+    <div class="profile-stat">
+      <span class="stat-value">33</span>
+      <span class="stat-label">Age</span>
+    </div>
+    <div class="profile-stat">
+      <span class="stat-value">5'7"</span>
+      <span class="stat-label">Height</span>
+    </div>
+    <div class="profile-stat">
+      <span class="stat-value">149 lbs</span>
+      <span class="stat-label">Current</span>
+    </div>
+    <div class="profile-stat">
+      <span class="stat-value">12 mo</span>
+      <span class="stat-label">Postpartum</span>
+    </div>
+    <div class="profile-stat">
+      <span class="stat-value">BW</span>
+      <span class="stat-label">Color Season</span>
+    </div>
+    <div class="profile-stat">
+      <span class="stat-value">FN</span>
+      <span class="stat-label">Kibbe Type</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ NAV ══════════════════════ -->
+<nav class="nav" id="mainNav">
+  <button class="nav-btn active" onclick="showSection('training')">Training</button>
+  <button class="nav-btn" onclick="showSection('skincare')">Skincare</button>
+  <button class="nav-btn" onclick="showSection('supplements')">Supplements</button>
+  <button class="nav-btn" onclick="showSection('style')">Style</button>
+  <button class="nav-btn" onclick="showSection('nonsurgical')">Non-Surgical</button>
+  <button class="nav-btn" onclick="showSection('surgical')">Surgical</button>
+  <button class="nav-btn" onclick="showSection('identity')">Identity</button>
+  <button class="nav-btn" onclick="showSection('checklist')">Checklist</button>
+</nav>
+
+<!-- ══════════════════════ TRAINING ══════════════════════ -->
+<section class="section active" id="training">
+  <div class="section-eyebrow">3-Day Program</div>
+  <h2 class="section-title">Your <em>Training</em></h2>
+  <p class="section-desc">Posterior chain dominant. IT band rehabilitation built in. 40–60 min sessions. Core activation non-negotiable before every session.</p>
+
+  <!-- Pre-session prep - always visible -->
+  <div class="prep-box reveal">
+    <div class="prep-box-title">⚡ Pre-Session Prep — Every Single Session (5 min)</div>
+    <div class="prep-row"><strong>Foam Roll TFL</strong> — 60 sec each side. Not the IT band itself — the outer upper thigh forward of the glute. This is where tension originates.</div>
+    <div class="prep-row"><strong>Clamshells with Band</strong> — 15 slow reps each side. Band above knees. Feel it in the OUTER glute, nowhere else.</div>
+    <div class="prep-row"><strong>Glute Bridge with Band</strong> — 15 reps pushing knees OUT against band. Pre-activates glutes before you load them.</div>
+  </div>
+
+  <!-- Day tabs -->
+  <div class="day-tabs reveal">
+    <div class="day-tab active" onclick="showDay(1)">
+      <span class="day-tab-num">Day 1</span>
+      <span class="day-tab-name">Posterior Chain</span>
+    </div>
+    <div class="day-tab" onclick="showDay(2)">
+      <span class="day-tab-num">Day 2</span>
+      <span class="day-tab-name">Upper Body</span>
+    </div>
+    <div class="day-tab" onclick="showDay(3)">
+      <span class="day-tab-num">Day 3</span>
+      <span class="day-tab-name">Glute Medius</span>
+    </div>
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="day-content active" id="day1">
+    <div class="prep-box" style="border-color: rgba(27,53,87,0.4); border-left-color: #6b9fd4; background: rgba(27,53,87,0.1);">
+      <div class="prep-box-title" style="color:#6b9fd4;">CORE ACTIVATION — Day 1 (8 min)</div>
+      <div class="prep-row"><strong>Dead Bugs</strong> — 3×8 each side. Lower back PRESSED into mat the entire time.</div>
+      <div class="prep-row"><strong>Bird Dogs</strong> — 3×8 each side. Zero hip rotation. Pelvis stays level like a table.</div>
+      <div class="prep-row"><strong>McGill Curl-Ups</strong> — 3×8. Spine-safe postpartum core. Head + shoulders only.</div>
+    </div>
+
+    <div id="exList1">
+      <!-- exercises rendered via JS -->
+    </div>
+
+    <div class="prep-box" style="margin-top: 16px; border-color: var(--gold); background: var(--gold-xlt);">
+      <div class="prep-box-title">🏃 FINISH — Incline Treadmill Walk</div>
+      <div class="prep-row">15–20 min · Incline 10–12% · Speed 3.5–4.0 mph · This IS cardio. Do not skip.</div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-content" id="day2">
+    <div class="prep-box" style="border-color: rgba(59,107,82,0.4); border-left-color: #7ec4a0; background: rgba(59,107,82,0.08);">
+      <div class="prep-box-title" style="color:#7ec4a0;">CORE ACTIVATION — Day 2 (8 min)</div>
+      <div class="prep-row"><strong>Pallof Press</strong> — 3×10 each side. Cable at chest height. Anti-rotation oblique work. Hold 2 sec extended.</div>
+      <div class="prep-row"><strong>Dead Bug Variation</strong> — 3×8. Extend opposite arm only — knees stay in table-top. Progression from Day 1.</div>
+      <div class="prep-row"><strong>Side Plank + Hip Abduction</strong> — 3×8 each side. Lift top leg 6–8 inches, hold 2 sec. Glute medius from a core position.</div>
+    </div>
+    <div id="exList2"></div>
+    <div class="prep-box" style="margin-top: 16px; border-color: rgba(59,107,82,0.4); background: rgba(59,107,82,0.08);">
+      <div class="prep-box-title" style="color:#7ec4a0;">NO INCLINE WALK TODAY</div>
+      <div class="prep-row">Upper body day = active recovery for your legs. Stretch shoulders + chest for 5 min instead.</div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-content" id="day3">
+    <div class="prep-box" style="border-color: rgba(139,58,69,0.4); border-left-color: #d4929a; background: rgba(139,58,69,0.08);">
+      <div class="prep-box-title" style="color:#d4929a;">CORE ACTIVATION — Day 3 (8 min)</div>
+      <div class="prep-row"><strong>Copenhagen Plank</strong> — 3×20–30 sec each side. Top foot on bench. Modification: bottom knee on floor.</div>
+      <div class="prep-row"><strong>Glute Bridge March</strong> — 3×10 each. Hold bridge at top. Slowly lift one foot 2 inches, hold 3 sec, alternate.</div>
+      <div class="prep-row"><strong>Dead Bug with Band</strong> — 3×8. Band around thighs, push knee OUT as you extend leg. Integrates glute medius.</div>
+    </div>
+    <div id="exList3"></div>
+    <div class="prep-box" style="margin-top: 16px; border-color: rgba(139,58,69,0.4); background: rgba(139,58,69,0.08);">
+      <div class="prep-box-title" style="color:#d4929a;">🏃 FINISH — Incline Walk (IT Band Recovery)</div>
+      <div class="prep-row">15 min · Incline 10–12% · Active rehabilitation for the IT band. This is where healing happens.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ SKINCARE ══════════════════════ -->
+<section class="section" id="skincare">
+  <div class="section-eyebrow">Daily Protocol</div>
+  <h2 class="section-title">Skin<em>care</em></h2>
+  <p class="section-desc">Breastfeeding-safe. Postpartum barrier repair focused. No retinoids, no salicylic acid over 2%, no hydroquinone. All items available in Canada.</p>
+
+  <div class="grid-2 reveal" style="gap: 24px; margin-bottom: 40px;">
+    <!-- AM Routine -->
+    <div>
+      <div class="section-eyebrow" style="margin-bottom: 24px;">☀️ Morning Routine</div>
+      <div class="routine-step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-name">Hydrating Facial Cleanser</div>
+          <div class="step-brand">CeraVe · ~$18–22 CAD</div>
+          <div class="step-desc">Gentle, ceramide-rich. Removes overnight skincare without stripping barrier. Non-negotiable foundation step.</div>
+        </div>
+        <span class="step-badge badge-safe">BF Safe</span>
+      </div>
+      <div class="routine-step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-name">Vitamin C 20% + E + Ferulic</div>
+          <div class="step-brand">Timeless Skin Care · ~$37–44 CAD</div>
+          <div class="step-desc">Most important AM active. Brightens dark circles, stimulates collagen, evens tone. Apply before HA. Store in fridge.</div>
+        </div>
+        <span class="step-badge badge-safe">BF Safe</span>
+      </div>
+      <div class="routine-step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-name">Hyaluronic Acid 2% + B5</div>
+          <div class="step-brand">The Ordinary · ~$11–14 CAD</div>
+          <div class="step-desc">5 forms of HA. Apply to slightly damp skin. Your barrier is dehydrated — this is essential.</div>
+        </div>
+        <span class="step-badge badge-safe">BF Safe</span>
+      </div>
+      <div class="routine-step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-name">Moisturizing Cream</div>
+          <div class="step-brand">CeraVe · ~$22–28 CAD</div>
+          <div class="step-desc">Locks in all layers. Ceramide-rich barrier repair. The moisture your postpartum skin is starving for.</div>
+        </div>
+        <span class="step-badge badge-safe">BF Safe</span>
+      </div>
+      <div class="routine-step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <div class="step-name">UV Clear SPF 46</div>
+          <div class="step-brand">EltaMD · ~$55–68 CAD</div>
+          <div class="step-desc">Non-negotiable every single day. Niacinamide included. Best SPF for sensitive postpartum skin. No excuses.</div>
+        </div>
+        <span class="step-badge badge-safe">BF Safe</span>
+      </div>
+      <div class="routine-step">
+        <div class="step-num">+</div>
+        <div class="step-content">
+          <div class="step-name">Caffeine Solution 5% Under-Eye</div>
+          <div class="step-brand">The Ordinary · ~$11–14 CAD</div>
+          <div class="step-desc">Apply under eyes EVERY morning. Your dark circles are the most visible postpartum concern. Start now.</div>
+        </div>
+        <span class="step-badge badge-safe">BF Safe</span>
+      </div>
+    </div>
+
+    <!-- PM Routine -->
+    <div>
+      <div class="section-eyebrow" style="margin-bottom: 24px;">🌙 Evening Routine</div>
+      <div class="routine-step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-name">Deep Cleansing Oil</div>
+          <div class="step-brand">DHC · ~$28–35 CAD</div>
+          <div class="step-desc">Double cleanse Step 1. Dissolves SPF and makeup so actives actually penetrate. Non-negotiable.</div>
+        </div>
+        <span class="step-badge badge-safe">BF Safe</span>
+      </div>
+      <div class="routine-step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-name">Hydrating Cleanser (again)</div>
+          <div class="step-brand">CeraVe · (same bottle)</div>
+          <div class="step-desc">Double cleanse Step 2. Water cleanser after oil cleanser. Skin is now clean enough for actives.</div>
+        </div>
+        <span class="step-badge badge-safe">BF Safe</span>
+      </div>
+      <div class="routine-step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-name">Bakuchiol Retinol Alternative</div>
+          <div class="step-brand">Herbivore · ~$48–58 CAD</div>
+          <div class="step-desc">Safe retinol replacement while breastfeeding. Collagen + texture improvement. Use nightly. This is your age reversal step.</div>
+        </div>
+        <span class="step-badge badge-safe">BF Safe</span>
+      </div>
+      <div class="routine-step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-name">"Buffet" Peptide Serum</div>
+          <div class="step-brand">The Ordinary · ~$18–22 CAD</div>
+          <div class="step-desc">Multi-peptide collagen support. Layer over Bakuchiol. Elasticity and firmness rebuilding every night.</div>
+        </div>
+        <span class="step-badge badge-safe">BF Safe</span>
+      </div>
+      <div class="routine-step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <div class="step-name">Moisturizing Cream</div>
+          <div class="step-brand">CeraVe · (same tub)</div>
+          <div class="step-desc">Thicker evening layer than morning. Lock everything in. Your skin repairs itself overnight — feed it.</div>
+        </div>
+        <span class="step-badge badge-safe">BF Safe</span>
+      </div>
+      <div class="routine-step">
+        <div class="step-num">6</div>
+        <div class="step-content">
+          <div class="step-name">100% Squalane Oil</div>
+          <div class="step-brand">The Ordinary · ~$14–19 CAD</div>
+          <div class="step-desc">Final seal. 3–4 drops pressed in. Transforms skin texture within 4–6 weeks. The glow step.</div>
+        </div>
+        <span class="step-badge badge-safe">BF Safe</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="glow-divider"></div>
+
+  <div class="section-eyebrow">Daily Tools</div>
+  <div class="grid-3 reveal" style="gap: 2px; margin-top: 20px;">
+    <div class="card">
+      <div class="card-eyebrow">Every Morning</div>
+      <div class="card-title">Gua Sha</div>
+      <div class="card-text">3–5 min every single morning. Rose quartz or bian stone. Jawline sculpting, lymphatic drainage, puffiness reduction. Visible difference within 2–3 weeks. Non-negotiable.</div>
+    </div>
+    <div class="card">
+      <div class="card-eyebrow">Every Morning</div>
+      <div class="card-title">Ice Roller</div>
+      <div class="card-text">60 seconds after gua sha. Pores, puffiness, inflammation. Cold constricts blood vessels immediately. Start the day with a sculpted face, not a puffy one.</div>
+    </div>
+    <div class="card">
+      <div class="card-eyebrow">Weekly</div>
+      <div class="card-title">COSRX Snail Mask</div>
+      <div class="card-text">Once weekly. Deep barrier repair and hydration surge. Snail mucin restores what postpartum hormones depleted. You'll see a glow the next morning.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ SUPPLEMENTS ══════════════════════ -->
+<section class="section" id="supplements">
+  <div class="section-eyebrow">Daily Protocol</div>
+  <h2 class="section-title">Supple<em>ments</em></h2>
+  <p class="section-desc">Biotin excluded — causes breakouts. All breastfeeding-safe (Tier 3: confirm ashwagandha with your doctor). Source from Well.ca or vitasave.ca for best Canadian prices.</p>
+
+  <!-- Tier 1 -->
+  <div class="supp-tier reveal">
+    <div class="supp-tier-label">Tier 1 — Start Immediately</div>
+    <div class="supp-item">
+      <div class="supp-icon">🩸</div>
+      <div>
+        <div class="supp-name">Iron Bisglycinate</div>
+        <div class="supp-brand">Thorne Iron Bisglycinate / CanPrev · 25–36mg daily · ~$18–24 CAD</div>
+        <div class="supp-why">Your #1 most impactful supplement. Addresses dark circles, brain fog, and hair shedding at the root cause. Take with Vitamin C on empty stomach. NOT with calcium or dairy. Results in 6 weeks.</div>
+      </div>
+    </div>
+    <div class="supp-item">
+      <div class="supp-icon">🐟</div>
+      <div>
+        <div class="supp-name">Postnatal Omega-3 DHA + EPA</div>
+        <div class="supp-brand">Nordic Naturals Postnatal · 2 softgels (1120mg) daily · ~$42–55 CAD</div>
+        <div class="supp-why">Baby has depleted your DHA for 12+ months. Restores skin glow, moisture, mood, scalp health. Minimum 1000mg DHA daily. Take with food. The difference in skin quality is noticeable by week 4.</div>
+      </div>
+    </div>
+    <div class="supp-item">
+      <div class="supp-icon">☀️</div>
+      <div>
+        <div class="supp-name">Vitamin D3 + K2 (MK-7 form)</div>
+        <div class="supp-brand">Thorne D-1000 + K2 · 2000–4000 IU D3 + 100mcg K2 · ~$17–28 CAD</div>
+        <div class="supp-why">Near-universal postpartum deficiency in Canada. Affects skin cell turnover, mood, energy, and hair growth cycles. K2 ensures D3 goes to bones, not arteries.</div>
+      </div>
+    </div>
+    <div class="supp-item">
+      <div class="supp-icon">⚡</div>
+      <div>
+        <div class="supp-name">Methylated B-Complex</div>
+        <div class="supp-brand">Thorne B-Complex #12 / Pure Lab Bioactive B · 1 capsule daily · ~$35–48 CAD</div>
+        <div class="supp-why">B12 as methylcobalamin — the form most people actually absorb. Addresses brain fog, cellular energy, and the root cause of tired-looking skin. Methylated form is essential — standard B12 won't have the same effect.</div>
+      </div>
+    </div>
+    <div class="supp-item">
+      <div class="supp-icon">🍊</div>
+      <div>
+        <div class="supp-name">Vitamin C (to pair with Iron)</div>
+        <div class="supp-brand">Any brand · 500–1000mg daily · ~$8–12 CAD</div>
+        <div class="supp-why">Take simultaneously with iron to triple absorption. Also brightening and immune support. Cheap and essential.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tier 2 -->
+  <div class="supp-tier t2 reveal">
+    <div class="supp-tier-label">Tier 2 — Add at Month 2</div>
+    <div class="supp-item">
+      <div class="supp-icon">🦴</div>
+      <div>
+        <div class="supp-name">Collagen Peptides (Unflavoured)</div>
+        <div class="supp-brand">Organika (Canadian) / Vital Proteins · 10–20g daily · ~$38–58 CAD</div>
+        <div class="supp-why">Skin elasticity, hair protein structure, nail strength, joint recovery. Add to coffee, water, or smoothie daily. Organika is Canadian-made and excellent. Visible results in skin texture by month 2–3.</div>
+      </div>
+    </div>
+    <div class="supp-item">
+      <div class="supp-icon">🌙</div>
+      <div>
+        <div class="supp-name">Magnesium Glycinate</div>
+        <div class="supp-brand">CanPrev Mag Bis-Glycinate / AOR · 300–400mg · ~$28–36 CAD</div>
+        <div class="supp-why">Take 30–45 min before bed. Deepens sleep quality in the windows you have. Reduces cortisol, muscle tension, supports mood. Most underrated supplement for new mothers. Noticeable sleep quality within 1 week.</div>
+      </div>
+    </div>
+    <div class="supp-item">
+      <div class="supp-icon">🔬</div>
+      <div>
+        <div class="supp-name">Zinc Bisglycinate</div>
+        <div class="supp-brand">Thorne Zinc / CanPrev · 15–25mg daily with food · ~$14–22 CAD</div>
+        <div class="supp-why">Critical for skin healing, hormonal balance, immune function, and hair growth. ALWAYS take with food — never on empty stomach. Gaps in zinc show in skin and hair first.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tier 3 -->
+  <div class="supp-tier t3 reveal">
+    <div class="supp-tier-label">Tier 3 — Add at Month 3+ (Confirm with MD)</div>
+    <div class="supp-item">
+      <div class="supp-icon">🌿</div>
+      <div>
+        <div class="supp-name">Ashwagandha KSM-66 Extract</div>
+        <div class="supp-brand">Organika / Jamieson · 300–600mg daily · ~$28–42 CAD</div>
+        <div class="supp-why">Regulates cortisol and supports stress resilience. Particularly valuable for sleep-deprived mothers. Some sources advise caution during breastfeeding — confirm with your doctor before starting.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Excluded -->
+  <div class="card reveal" style="margin-top: 24px; border-color: rgba(139,58,69,0.3); background: rgba(139,58,69,0.06);">
+    <div class="card-eyebrow" style="color: #d4929a;">❌ Permanently Excluded</div>
+    <div class="card-title" style="color: #d4929a;">Biotin — Do Not Take</div>
+    <div class="card-text">Biotin triggers breakouts for you. Removed from your protocol entirely. Iron + Omega-3 + Zinc + Collagen collectively address hair growth and nail health without the skin reactivity risk.</div>
+  </div>
+</section>
+
+<!-- ══════════════════════ STYLE ══════════════════════ -->
+<section class="section" id="style">
+  <div class="section-eyebrow">Color Analysis + Kibbe</div>
+  <h2 class="section-title">Your <em>Style</em> DNA</h2>
+  <p class="section-desc">Bright Winter coloring + Flamboyant Natural body type. These two systems together tell you exactly what to wear and what to avoid.</p>
+
+  <div class="grid-2 reveal" style="gap: 24px; margin-bottom: 48px;">
+    <div>
+      <div class="section-eyebrow">Bright Winter Palette</div>
+      <div class="card-text" style="margin-bottom: 16px; line-height: 1.9;">Your coloring has high contrast and cool undertones. You need colors that are equally high-contrast and cool. Muted, warm, or muddy tones fight your natural coloring and make you look washed out — as seen in the greige top from your photos.</div>
+      <div class="swatch-grid">
+        <div class="swatch" style="background:#111111;"><span class="swatch-label">True Black</span></div>
+        <div class="swatch" style="background:#f5f5f0;"><span class="swatch-label" style="color:#333;">Icy White</span></div>
+        <div class="swatch" style="background:#1a3a8f;"><span class="swatch-label">Royal Blue</span></div>
+        <div class="swatch" style="background:#0d7d4d;"><span class="swatch-label">Emerald</span></div>
+        <div class="swatch" style="background:#c51c6a;"><span class="swatch-label">Fuchsia</span></div>
+        <div class="swatch" style="background:#c41c1c;"><span class="swatch-label">Cool Red</span></div>
+        <div class="swatch" style="background:#3d3d3d;"><span class="swatch-label">Charcoal</span></div>
+        <div class="swatch" style="background:#6e2d6e;"><span class="swatch-label">Cool Plum</span></div>
+        <div class="swatch" style="background:#1a6e6e;"><span class="swatch-label">Teal</span></div>
+        <div class="swatch" style="background:#c0c0c0;"><span class="swatch-label" style="color:#333;">Silver</span></div>
+      </div>
+      <div style="margin-top: 24px;">
+        <div class="section-eyebrow" style="margin-bottom: 12px;">Always Avoid</div>
+        <span class="avoid-tag">Warm Browns</span>
+        <span class="avoid-tag">Camel</span>
+        <span class="avoid-tag">Orange</span>
+        <span class="avoid-tag">Mustard</span>
+        <span class="avoid-tag">Olive</span>
+        <span class="avoid-tag">Beige</span>
+        <span class="avoid-tag">Gold Jewelry</span>
+        <span class="avoid-tag">Warm Reds</span>
+        <span class="avoid-tag">Muted Tones</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-eyebrow">Flamboyant Natural Rules</div>
+      <div class="card-text" style="margin-bottom: 20px; line-height: 1.9;">You're 5'7" with a frame that carries long vertical lines beautifully. The turtleneck + flared cargo pant look in your photos is exactly what FN dressing looks like when it's RIGHT. Here's the system.</div>
+
+      <div class="kibbe-rule">
+        <div class="kibbe-icon">↕</div>
+        <div>
+          <div class="kibbe-rule-title">Long Vertical Lines</div>
+          <div class="kibbe-rule-text">Your height needs to be honored, not broken up. Long coats, maxi dresses, full-length layers. Never horizontal stripes or waist-cutting tops that divide your silhouette.</div>
+        </div>
+      </div>
+      <div class="kibbe-rule">
+        <div class="kibbe-icon">〰</div>
+        <div>
+          <div class="kibbe-rule-title">Flow Over Structure</div>
+          <div class="kibbe-rule-text">Draped fabrics, soft movement, relaxed silhouettes. Stiff, boxy, over-tailored clothing fights your body. The oversized cardigan swamped you — choose flow instead.</div>
+        </div>
+      </div>
+      <div class="kibbe-rule">
+        <div class="kibbe-icon">👕</div>
+        <div>
+          <div class="kibbe-rule-title">Fitted Shoulder, Relaxed Body</div>
+          <div class="kibbe-rule-text">The turtleneck photo proves this. Fitted through the shoulder and chest, relaxed and flowing below. This is your silhouette formula.</div>
+        </div>
+      </div>
+      <div class="kibbe-rule">
+        <div class="kibbe-icon">💿</div>
+        <div>
+          <div class="kibbe-rule-title">Silver Jewelry Only</div>
+          <div class="kibbe-rule-text">Gold warms your appearance and clashes with your cool Bright Winter coloring. Silver, white gold, platinum. Always. Every piece.</div>
+        </div>
+      </div>
+      <div class="kibbe-rule">
+        <div class="kibbe-icon">🚫</div>
+        <div>
+          <div class="kibbe-rule-title">Avoid</div>
+          <div class="kibbe-rule-text">Very short hemlines that cut your leg line. Boxy, oversized-all-over styles. Fussy details, excessive ruffles, over-embellished pieces. Stiff fabrics with no movement.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="glow-divider"></div>
+
+  <div class="section-eyebrow">Makeup — Bright Winter Specific</div>
+  <div class="grid-3 reveal" style="gap: 2px; margin-top: 20px;">
+    <div class="card">
+      <div class="card-eyebrow">Most Important Step</div>
+      <div class="card-title">Monolid Eye Technique</div>
+      <div class="card-text">Eye primer first (non-negotiable — shadow migrates within 1 hour without it). Place shadow HIGHER than natural fold. Tightline upper waterline with black waterproof liner — biggest single impact step. Wing extends outward at outer corner only. Never thick line across full lid.</div>
+    </div>
+    <div class="card">
+      <div class="card-eyebrow">Your Best Feature</div>
+      <div class="card-title">Lips — Don't Underuse Them</div>
+      <div class="card-text">Full lips, defined cupid's bow, naturally pigmented. This is genuinely one of your strongest features. Cool berry, true blue-base red, MAC Ruby Woo, cool rose. Glossy or satin finish. No overlining needed. Let the lips do the work.</div>
+    </div>
+    <div class="card">
+      <div class="card-eyebrow">Nose Contour</div>
+      <div class="card-title">Creating Bridge Definition</div>
+      <div class="card-text">Two thin parallel lines of cool-toned matte shadow down each side of nasal bridge. Fine luminous highlight down center. This previews what rhinoplasty augmentation would do and creates midface three-dimensionality instantly with makeup.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ NON-SURGICAL ══════════════════════ -->
+<section class="section" id="nonsurgical">
+  <div class="section-eyebrow">Treatment Roadmap</div>
+  <h2 class="section-title">Non-<em>Surgical</em></h2>
+  <p class="section-desc">Everything addressable without going under the knife — and in the right order. Sequencing matters. Some of these will make surgery less necessary; all of them make you look better now.</p>
+
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <div class="timeline-phase">This Week — Zero Cost</div>
+      <div class="timeline-title">Start the Daily Practices</div>
+      <div class="timeline-items">
+        <div class="timeline-item-row">Gua sha 3–5 min every morning. Visible lymphatic sculpting within 2–3 weeks.</div>
+        <div class="timeline-item-row">Ice roller/cold globes 60 sec every morning. Immediate puffiness reduction.</div>
+        <div class="timeline-item-row">Begin full skincare and supplement protocol (see other tabs).</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-phase">This Month — Highest ROI</div>
+      <div class="timeline-title">Brow Lamination + Tint</div>
+      <div class="timeline-items">
+        <div class="timeline-item-row">~$60–90 CAD service. Highest-impact, lowest-cost change. Do this first above everything else.</div>
+        <div class="timeline-item-row">Your brows are naturally sparse, flat, and sit low — this compresses the eye area significantly.</div>
+        <div class="timeline-item-row">Lamination lifts and shapes, tint adds definition. Lasts 6–8 weeks. Repeat every 6–8 weeks.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-phase">Month 1–2</div>
+      <div class="timeline-title">Masseter Botox + Profhilo</div>
+      <div class="timeline-items">
+        <div class="timeline-item-row"><strong>Masseter Botox</strong> — 20–30 units each side. Reduces masseter muscle bulk over 3–4 treatments, creating V-line effect. Results visible after second treatment. ~$400–600 per session.</div>
+        <div class="timeline-item-row"><strong>Profhilo / Skin Boosters</strong> — Injectable HA that spreads through tissue, deeply hydrates and firms from within (not filler). Two sessions one month apart. Transformative for skin quality. ~$600–900 per session in Canada.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-phase">Month 3–6</div>
+      <div class="timeline-title">Non-Surgical Rhinoplasty (Preview)</div>
+      <div class="timeline-items">
+        <div class="timeline-item-row">Small amount of HA filler along nasal dorsum to build bridge height. Reversible. Previews the surgical rhinoplasty result so you know what you want.</div>
+        <div class="timeline-item-row">Find a specialist specifically experienced in East Asian nose work. Not a general filler injector.</div>
+        <div class="timeline-item-row">Results last 9–12 months. ~$400–800 CAD. Consider this your consultation-plus-result.</div>
+        <div class="timeline-item-row"><strong>LED Red Light Therapy</strong> — 630–850nm. Collagen stimulation, inflammation reduction. 6–10 sessions. More effective on healthy, nourished skin so wait until Month 3+.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-phase">Month 6–12</div>
+      <div class="timeline-title">RF Microneedling (Morpheus8)</div>
+      <div class="timeline-items">
+        <div class="timeline-item-row">Most effective non-surgical skin treatment available. Tightens, firms, resurfaces. 2–3 sessions spaced 4–6 weeks apart.</div>
+        <div class="timeline-item-row">Wait until Month 6+ — exponentially more effective on healthy, nourished skin. Don't waste the treatment on depleted skin.</div>
+        <div class="timeline-item-row">~$800–1,200 CAD per session. Worth every dollar at this stage.</div>
+        <div class="timeline-item-row"><strong>HydraFacial / Medical-Grade Facial</strong> — Monthly maintenance from Month 6 onward.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ SURGICAL ══════════════════════ -->
+<section class="section" id="surgical">
+  <div class="section-eyebrow">Month 9–12 Roadmap</div>
+  <h2 class="section-title">Surgical <em>Roadmap</em></h2>
+  <p class="section-desc">Ranked by visual impact. Do not sequence these randomly — order matters. Complete body recomposition first. See minimum 3 surgeons for any procedure. Your underlying bone structure is excellent.</p>
+
+  <div class="reveal">
+    <div class="surgery-card">
+      <div class="surgery-num">01</div>
+      <div>
+        <div class="surgery-priority">Highest Visual ROI</div>
+        <div class="surgery-name">Double Eyelid Surgery + Ptosis Correction</div>
+        <div class="surgery-desc">Creates a visible lid crease, opens eye aperture, corrects the upper lid droop that creates a heavy, tired read. Transforms the entire face — every other feature reads differently when the eyes are open and lifted. Must find a specialist in natural Asian blepharoplasty. Conservative crease placement, not dramatic Western style.</div>
+        <div class="surgery-meta">
+          <span class="surgery-pill">Month 9–12</span>
+          <span class="surgery-pill">1–2 wks swelling</span>
+          <span class="surgery-pill">3–6 mo full result</span>
+          <span class="surgery-pill">Staged separately</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="surgery-card">
+      <div class="surgery-num">02</div>
+      <div>
+        <div class="surgery-priority">Structural — Highest Transformation</div>
+        <div class="surgery-name">Rhinoplasty — Augmentation + Tip + Alar Base</div>
+        <div class="surgery-desc">Dorsal augmentation (silicone implant or cartilage graft) adds the three-dimensionality your midface currently lacks. Tip refinement and upward rotation. Alar base reduction narrows the nostril base. This is the single procedure that most changes facial appearance on frontal and profile view combined. Find a surgeon with extensive East Asian augmentation rhinoplasty experience.</div>
+        <div class="surgery-meta">
+          <span class="surgery-pill">Month 9–12</span>
+          <span class="surgery-pill">1–2 wks major swelling</span>
+          <span class="surgery-pill">6–12 mo final result</span>
+          <span class="surgery-pill">Step 1 sequence</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="surgery-card">
+      <div class="surgery-num">03</div>
+      <div>
+        <div class="surgery-priority">Profile Harmony — Combine with Rhinoplasty</div>
+        <div class="surgery-name">Chin Augmentation</div>
+        <div class="surgery-desc">Implant or sliding genioplasty. Plan simultaneously with rhinoplasty — these two procedures must be designed together for profile balance. Your chin currently sits slightly behind the ideal projection line, softening the jaw-to-neck transition. Correcting this simultaneously with the nose creates a completely different profile in one recovery.</div>
+        <div class="surgery-meta">
+          <span class="surgery-pill">Combine with Rhinoplasty</span>
+          <span class="surgery-pill">1 wk swelling</span>
+          <span class="surgery-pill">4–6 wks settled</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="surgery-card">
+      <div class="surgery-num">04</div>
+      <div>
+        <div class="surgery-priority">Combine with Rhinoplasty Session</div>
+        <div class="surgery-name">Fat Transfer — Tear Trough + Under-Eye</div>
+        <div class="surgery-desc">You correctly prefer fat transfer over filler — avoid migration, tissue stretching, Tyndall effect, and dependency. Uses your own harvested fat from abdomen. Nano-fat or microfat technique for the delicate under-eye area. 40–60% survival rate; what survives is permanent. Ideally combined with rhinoplasty/chin in the same session. Must be at or near goal weight.</div>
+        <div class="surgery-meta">
+          <span class="surgery-pill">Same session as rhino</span>
+          <span class="surgery-pill">Permanent result</span>
+          <span class="surgery-pill">Do at goal weight</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="surgery-card">
+      <div class="surgery-num">05</div>
+      <div>
+        <div class="surgery-priority">Assess After Full Recomp — Month 18+</div>
+        <div class="surgery-name">Buccal Fat Removal (Conservative)</div>
+        <div class="surgery-desc">Assess ONLY after body recomposition is complete. Buccal fat pads are visible and contribute to lower face roundness — conservative removal reveals cheekbone definition. Over-removal causes gaunt appearance with aging. Wait until goal weight to assess how much natural facial fat has already resolved. Never rush this one.</div>
+        <div class="surgery-meta">
+          <span class="surgery-pill">Month 18+</span>
+          <span class="surgery-pill">After recomp complete</span>
+          <span class="surgery-pill">Conservative only</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="glow-divider"></div>
+
+  <div class="grid-2 reveal" style="gap: 2px;">
+    <div class="card">
+      <div class="card-eyebrow">Recommended Sequence</div>
+      <div class="card-title">How to Stage Everything</div>
+      <div class="card-text" style="line-height: 2;">
+        <strong style="color:var(--gold);">Step 1 (Month 9–12):</strong> Rhinoplasty + Chin Augmentation + Fat Harvest & Transfer in one combined session.<br><br>
+        <strong style="color:var(--gold);">Step 2 (3–6 months later):</strong> Double Eyelid + Ptosis Correction. Staged separately so rhinoplasty swelling fully resolves before eye surgery.<br><br>
+        <strong style="color:var(--gold);">Step 3 (Month 18+):</strong> Buccal fat assessment + Skin resurfacing after surgical healing complete.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-eyebrow">Surgeon Selection</div>
+      <div class="card-title">What to Look For</div>
+      <div class="card-text" style="line-height: 2;">
+        <strong style="color:var(--gold);">Blepharoplasty:</strong> Specialist in natural Asian blepharoplasty with 1-year post-op portfolios. Avoid any surgeon whose results all look "Westernized."<br><br>
+        <strong style="color:var(--gold);">Rhinoplasty:</strong> Extensive augmentation rhinoplasty experience on East Asian anatomy specifically.<br><br>
+        <strong style="color:var(--gold);">Rule:</strong> See minimum 3 surgeons for any procedure. Never book at the first consultation.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ IDENTITY ══════════════════════ -->
+<section class="section" id="identity">
+  <div class="section-eyebrow">The Inner Work</div>
+  <h2 class="section-title">Identity + <em>Values</em></h2>
+  <p class="section-desc">The physical transformation is the visible part. This is the part that makes it permanent — and makes you the kind of woman people don't forget.</p>
+
+  <div class="identity-quote reveal">
+    <p>"She is not built in the gym or the clinic or the makeup chair. She is built in the small, consistent, intentional choices made every single day. And she is already inside you. This plan is simply the structure that lets her out."</p>
+  </div>
+
+  <div class="grid-3 reveal" style="gap: 2px; margin-bottom: 48px;">
+    <div class="value-card">
+      <span class="value-icon">🌿</span>
+      <div class="value-name">Conscious Living</div>
+      <div class="value-text">Being fully present in quiet, simple moments. Not about doing more — about doing what you do more completely. The woman becoming is one who makes coffee and actually tastes it. Who trains and actually inhabits her body. That quality of presence is magnetic.</div>
+    </div>
+    <div class="value-card">
+      <span class="value-icon">🤲</span>
+      <div class="value-name">Nurture</div>
+      <div class="value-text">You nurture children, husband, parents, home, animals with remarkable depth. The person missing from the list is yourself. Adding yourself to your own nurture list is not selfish — it's structural. You tend a garden. You tend animals. Now learn to tend yourself with the same intentionality.</div>
+    </div>
+    <div class="value-card">
+      <span class="value-icon">🕊</span>
+      <div class="value-name">Openness + Freedom</div>
+      <div class="value-text">Identity described as "something I haven't discovered yet" — radical openness. The version of freedom available now is freedom to be fully yourself within your life as it is. That freedom is internal and no one can take it.</div>
+    </div>
+  </div>
+
+  <div class="glow-divider"></div>
+
+  <div class="section-eyebrow">Daily Practices</div>
+  <div class="grid-2 reveal" style="gap: 2px; margin-top: 20px;">
+    <div class="card">
+      <div class="card-eyebrow">Every Morning</div>
+      <div class="card-title">The 60-Second Anchor</div>
+      <div class="card-text">Before your phone. Three full breaths. One intention — not a task. "Today I will move slowly." "Today I will notice what is beautiful." This changes the quality of everything that follows. 60 seconds.</div>
+    </div>
+    <div class="card">
+      <div class="card-eyebrow">Every Week</div>
+      <div class="card-title">The Identity Question</div>
+      <div class="card-text">"What did I do this week that felt like ME?" Not what you accomplished. Not what you did for others. What felt like authentic expression of you specifically. Write the answer in your phone notes. Over 3 months, patterns emerge. Those patterns are your identity telling you who it is.</div>
+    </div>
+    <div class="card">
+      <div class="card-eyebrow">Every Week</div>
+      <div class="card-title">30 Minutes That Are Only Yours</div>
+      <div class="card-text">No child. No husband. No task. No obligation. The first few weeks you may not know what to do — sit with the discomfort. What eventually pulls at you in that space is identity whispering. Increase over time. A woman who has no time that is hers gradually disappears into her roles.</div>
+    </div>
+    <div class="card">
+      <div class="card-eyebrow">Always</div>
+      <div class="card-title">Follow the Lean</div>
+      <div class="card-text">Notice what makes you genuinely lean in. Not what looks impressive. Not what is practical. What actually makes you lean forward in your chair with real interest. Follow it without needing to justify why. That instinct knows something your mind doesn't yet.</div>
+    </div>
+  </div>
+
+  <div class="identity-quote reveal" style="margin-top: 48px;">
+    <p>"The most extraordinary mother you can be is the mother who is also a full, self-possessed person. Your children are watching. They are learning what womanhood looks like."</p>
+  </div>
+</section>
+
+<!-- ══════════════════════ CHECKLIST ══════════════════════ -->
+<section class="section" id="checklist">
+  <div class="section-eyebrow">Track Your Progress</div>
+  <h2 class="section-title">Daily <em>Checklist</em></h2>
+  <p class="section-desc">Tap any item to mark it done. Consistency over perfection — 80% over 6 months beats 100% for 2 weeks every time.</p>
+
+  <div class="grid-2 reveal" style="gap: 24px;">
+    <div>
+      <div class="section-eyebrow" style="margin-bottom: 20px;">Daily</div>
+      <div id="dailyChecklist">
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div>
+            <div class="check-text">AM Skincare + SPF</div>
+            <div class="check-meta">Vitamin C → HA → Moisturizer → SPF</div>
+          </div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div>
+            <div class="check-text">Caffeine Eye Solution (AM + PM)</div>
+            <div class="check-meta">Under eyes, both morning and night</div>
+          </div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div>
+            <div class="check-text">Gua sha 3–5 min</div>
+            <div class="check-meta">Every morning — lymphatic drainage + sculpting</div>
+          </div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div>
+            <div class="check-text">Ice roller 60 seconds</div>
+            <div class="check-meta">After gua sha</div>
+          </div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div>
+            <div class="check-text">Tier 1 Supplements</div>
+            <div class="check-meta">Iron + VitC (empty stomach) · Omega-3 (with food) · D3+K2 · B-Complex</div>
+          </div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div>
+            <div class="check-text">2.5–3L water</div>
+            <div class="check-meta">Add electrolytes if breastfeeding</div>
+          </div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div>
+            <div class="check-text">30–40g protein per meal</div>
+            <div class="check-meta">Non-negotiable for body recomp</div>
+          </div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div>
+            <div class="check-text">PM Skincare</div>
+            <div class="check-meta">DHC oil → Cleanser → Bakuchiol → Peptides → Moisturizer → Squalane</div>
+          </div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div>
+            <div class="check-text">60-second morning intention</div>
+            <div class="check-meta">Before your phone. Three breaths. One intention.</div>
+          </div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div>
+            <div class="check-text">Magnesium Glycinate before bed</div>
+            <div class="check-meta">300mg, 30–45 min before sleep (Month 2+)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-eyebrow" style="margin-bottom: 20px;">Weekly</div>
+      <div id="weeklyChecklist">
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div>
+            <div class="check-text">2–3 Training Sessions</div>
+            <div class="check-meta">If only 2: prioritize Day 1 + Day 3</div>
+          </div>
+          <span class="phase-badge">Training</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div>
+            <div class="check-text">Hydrating Sheet Mask</div>
+            <div class="check-meta">COSRX Snail or equivalent</div>
+          </div>
+          <span class="phase-badge">Skin</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div>
+            <div class="check-text">Identity Question Journal</div>
+            <div class="check-meta">"What did I do this week that felt like ME?"</div>
+          </div>
+          <span class="phase-badge">Identity</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div>
+            <div class="check-text">30 Min Protected Time</div>
+            <div class="check-meta">No task, no family, no obligation. Yours only.</div>
+          </div>
+          <span class="phase-badge">Identity</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div>
+            <div class="check-text">Olaplex No.3 Treatment</div>
+            <div class="check-meta">Before shampoo. Bond-building for postpartum hair.</div>
+          </div>
+          <span class="phase-badge">Hair</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div>
+            <div class="check-text">Write down this week's weights</div>
+            <div class="check-meta">This is the mechanism of change. Progressive overload.</div>
+          </div>
+          <span class="phase-badge">Training</span>
+        </div>
+      </div>
+
+      <div class="section-eyebrow" style="margin-top: 40px; margin-bottom: 20px;">Monthly</div>
+      <div id="monthlyChecklist">
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div>
+            <div class="check-text">Progress Photo</div>
+            <div class="check-meta">Same lighting, same outfit, same position every month</div>
+          </div>
+          <span class="phase-badge">All</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div>
+            <div class="check-text">Brow Lamination Refresh</div>
+            <div class="check-meta">Every 6–8 weeks. Your highest-ROI aesthetic decision.</div>
+          </div>
+          <span class="phase-badge">Beauty</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div>
+            <div class="check-text">Review Identity Notes for Patterns</div>
+            <div class="check-meta">Read back 4 weeks of identity questions. What emerges?</div>
+          </div>
+          <span class="phase-badge">Identity</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div>
+            <div class="check-text">Professional Treatment (Month 3+)</div>
+            <div class="check-meta">Profhilo, LED therapy, or Morpheus8 per roadmap</div>
+          </div>
+          <span class="phase-badge">Aesthetic</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer class="footer">
+  <p>"She is already inside you. This plan is simply the structure that lets her out."</p>
+  <div class="footer-rule"></div>
+</footer>
+
+<script>
+// ── NAVIGATION ──────────────────────────────────────────────
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    if (b.getAttribute('onclick').includes(id)) b.classList.add('active');
+  });
+  window.scrollTo({ top: document.querySelector('.nav').offsetTop - 10, behavior: 'smooth' });
+  setTimeout(revealElements, 100);
+}
+
+// ── DAY TABS ────────────────────────────────────────────────
+function showDay(num) {
+  document.querySelectorAll('.day-tab').forEach((t, i) => {
+    t.classList.toggle('active', i === num - 1);
+  });
+  document.querySelectorAll('.day-content').forEach((c, i) => {
+    c.classList.toggle('active', i === num - 1);
+  });
+}
+
+// ── EXERCISE TOGGLE ─────────────────────────────────────────
+function toggleExercise(el) {
+  el.closest('.exercise-block').classList.toggle('open');
+}
+
+// ── CHECKLIST ───────────────────────────────────────────────
+function toggleCheck(item) {
+  item.classList.toggle('done');
+  const box = item.querySelector('.check-box');
+  box.textContent = item.classList.contains('done') ? '✓' : '';
+}
+
+// ── EXERCISE DATA ────────────────────────────────────────────
+const exercises = {
+  1: [
+    { name: 'Barbell Hip Thrust', sets: '4', reps: '10–12', note: 'Bench at mid-back. Feet hip-width, toes slightly out. Band above knees pushing OUT. Drive through HEEL not toe. Squeeze and hold 1 sec at top. This is your most important exercise. Add 5 lbs weekly.' },
+    { name: 'Romanian Deadlift', sets: '4', reps: '8–10', note: 'Push hips BACK as bar travels down your legs. Deep hamstring stretch before you return. This is a hip hinge — not a squat. The difference is everything.' },
+    { name: 'Cable Pull-Through', sets: '3', reps: '12–15', note: 'Stand facing away from low cable, rope between legs. Drive hips forward powerfully to stand. Pure posterior chain. Zero quad involvement — this is why it\'s in your program.' },
+    { name: 'Hip Abduction Machine', sets: '3', reps: '15–20', note: 'Sit fully UPRIGHT (not leaning back — that changes the muscle worked). Push out slowly, hold 1 sec, return slowly. Feel it in the outer glute. This is your IT band fix.' },
+    { name: 'Single-Leg Glute Bridge', sets: '3', reps: '10 each', note: 'One knee bent, other leg extended straight. Drive through planted heel. Notice if one side is weaker — this corrects the asymmetry that contributes to IT band issues.' },
+  ],
+  2: [
+    { name: 'Lat Pulldown (Wide Grip)', sets: '4', reps: '10–12', note: 'Creates V-taper that makes waist look smaller. Pull to upper chest leading with elbows. Squeeze lats at bottom. No swinging — control the movement entirely.' },
+    { name: 'Face Pull', sets: '3', reps: '15', note: 'Cable at chest height, rope attachment. Pull to face with elbows at shoulder height. This is your postural correction exercise. Non-negotiable every session — reverse the forward head posture.' },
+    { name: 'Seated DB Shoulder Press', sets: '3', reps: '10–12', note: 'Builds the shoulder cap that narrows the waist visually. Seated for core stability. Control the descent — don\'t drop the weights.' },
+    { name: 'Dumbbell Lateral Raises', sets: '3', reps: '12–15', note: 'Slow and controlled. Raise only to shoulder height — above that uses traps instead of delts. Much lighter than you think. Cheat reps defeat the purpose.' },
+    { name: 'Seated Cable Row', sets: '3', reps: '12', note: 'Sit tall at the start — don\'t round forward to reach. Pull to lower chest, squeeze shoulder blades together, hold 1 sec. Return slowly.' },
+    { name: 'Incline Dumbbell Press', sets: '3', reps: '10', note: '30–45 degree incline only. Upper chest lift and shape. Control both directions — the lowering phase is where adaptation happens.' },
+    { name: 'Tricep Rope Pushdown', sets: '3', reps: '12–15', note: 'Elbows locked at sides throughout. Full extension at the bottom. Lean, defined arms. No swinging the body to complete reps.' },
+  ],
+  3: [
+    { name: 'Sumo Deadlift', sets: '4', reps: '8', note: 'Wide stance, toes out 45 degrees. Shifts load from quads to glutes + inner thighs. Hip hinge — NOT a squat. Keep chest tall throughout.' },
+    { name: 'Lateral Band Walk', sets: '3', reps: '15 each way', note: 'Band above knees, slight squat position. Walk sideways maintaining tension. Never let feet come together — band stays taut. The most direct glute medius exercise in your program.' },
+    { name: 'Step-Up (Glute Focus)', sets: '3', reps: '10 each', note: 'Box at knee height. Drive through HEEL of top foot, not pushing off bottom foot. Squeeze glute at top. This is slower and harder than a normal step-up. Go slow.' },
+    { name: 'Lying Leg Curl', sets: '3', reps: '10–12', note: 'Curl slowly, hold at top 1 sec, lower over 3 seconds. The 3-second eccentric is where the growth happens. Hips stay on bench throughout.' },
+    { name: 'Single-Leg Romanian Deadlift', sets: '3', reps: '8 each', note: 'Stand on one leg, hinge forward, dumbbell in opposite hand. The balance challenge IS the exercise — it integrates glute medius with hip hinge. Start very light.' },
+    { name: 'Seated Hip Abduction', sets: '3', reps: '20', note: 'Lighter weight than Day 1, higher reps. Slow and controlled. Feel the burn in the outer glute only. Day 3 finisher — fully fatigues the glute medius you\'ve been rehabbing.' },
+  ]
+};
+
+function renderExercises(dayNum) {
+  const container = document.getElementById('exList' + dayNum);
+  container.innerHTML = exercises[dayNum].map((ex, i) => `
+    <div class="exercise-block">
+      <div class="exercise-header" onclick="this.closest('.exercise-block').classList.toggle('open')">
+        <div class="ex-number">${i + 1}</div>
+        <div class="ex-name">${ex.name}</div>
+        <div class="ex-meta">
+          <div class="ex-sets">
+            ${ex.sets}
+            <span class="ex-label">Sets</span>
+          </div>
+          <div class="ex-reps">
+            ${ex.reps}
+            <span class="ex-label">Reps</span>
+          </div>
+        </div>
+      </div>
+      <div class="ex-note">${ex.note}</div>
+    </div>
+  `).join('');
+}
+
+renderExercises(1);
+renderExercises(2);
+renderExercises(3);
+
+// ── SCROLL REVEAL ────────────────────────────────────────────
+function revealElements() {
+  document.querySelectorAll('.reveal').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 50) {
+      el.classList.add('visible');
+    }
+  });
+}
+
+window.addEventListener('scroll', revealElements);
+revealElements();
+
+// Reveal hero on load
+setTimeout(() => {
+  document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('visible'));
+}, 100);
+</script>
+</body>
+</html>
